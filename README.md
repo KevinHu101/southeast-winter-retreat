@@ -25,7 +25,7 @@ This project is connected to **Netlify** via Continuous Deployment linked to the
 
 ## 📝 How to Update the Website
 
-If you need to make updates (such as changing dates, adding workshops, or updating pricing deadlines), follow these steps:
+If you need to make updates (such as changing dates, adding workshops, or updating pricing deadlines), follow these steps: - KD was here
 
 ### 1. Make your edits locally
 Open the project folder in your code editor (like VS Code), make the necessary text, style, or script updates in the respective files (`index.html`, `styles.css`, etc.), and test them locally by opening `index.html` in your browser.
