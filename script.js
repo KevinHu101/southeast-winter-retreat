@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const retreatTrailer = document.querySelector(".video-container video");
+  if (retreatTrailer) {
+    retreatTrailer.addEventListener("contextmenu", (event) => event.preventDefault());
+    retreatTrailer.addEventListener("dragstart", (event) => event.preventDefault());
+
+    retreatTrailer.play().catch(() => {
+      // Browsers can block playback until a user interacts with the page.
+    });
+  }
+
   // 1. Staggered Snowflake Generator
   const snowContainer = document.getElementById("snow-container");
   if (snowContainer) {

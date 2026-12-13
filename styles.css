@@ -803,3 +803,9 @@ body {
   border: none;
   display: block;
 }
+
+.video-container video {
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+}
