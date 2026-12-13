@@ -1,4 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const featuredVideo = document.querySelector(".video-container iframe");
+  const playlistItems = document.querySelectorAll(".video-playlist-item");
+
+  if (featuredVideo) {
+    playlistItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const videoId = item.dataset.videoId;
+        const videoTitle = item.dataset.videoTitle;
+        const videoUrl = new URL(`https://www.youtube.com/embed/${videoId}`);
+        videoUrl.searchParams.set("autoplay", "1");
+        videoUrl.searchParams.set("playsinline", "1");
+
+        featuredVideo.src = videoUrl.toString();
+        featuredVideo.title = videoTitle;
+
+        playlistItems.forEach((playlistItem) => {
+          const isActive = playlistItem === item;
+          playlistItem.classList.toggle("is-active", isActive);
+          playlistItem.setAttribute("aria-pressed", String(isActive));
+        });
+      });
+    });
+  }
+
   // 1. Staggered Snowflake Generator
   const snowContainer = document.getElementById("snow-container");
   if (snowContainer) {

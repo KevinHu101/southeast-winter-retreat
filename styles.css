@@ -786,15 +786,17 @@ body {
   background: #F4F8FA;
 }
 
-.video-container {
-  max-width: 800px;
+.video-showcase {
+  max-width: 1000px;
   margin: 0 auto;
+}
+
+.video-container {
   aspect-ratio: 16 / 9;
   background: #0B192C;
-  border-radius: var(--radius);
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  position: relative;
 }
 
 .video-container iframe {
@@ -802,4 +804,124 @@ body {
   height: 100%;
   border: none;
   display: block;
+}
+
+.video-playlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  color: var(--primary-dark);
+}
+
+.video-playlist-heading h3 {
+  font-size: 1.15rem;
+}
+
+.video-playlist-heading > span {
+  color: #647789;
+  font-size: 0.85rem;
+}
+
+.video-playlist {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.9rem 2px 0.75rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #A9C6D8 transparent;
+}
+
+.video-playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1 0 calc(50% - 0.5rem);
+  min-width: 270px;
+  padding: 0.7rem;
+  border: 1px solid #D7E2EA;
+  border-radius: 12px;
+  background: #FFF;
+  color: var(--primary-dark);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: var(--transition);
+}
+
+.video-playlist-item:hover {
+  border-color: var(--primary-accent);
+  transform: translateY(-2px);
+}
+
+.video-playlist-item.is-active {
+  border-color: var(--primary-accent);
+  background: #EAF4FA;
+  box-shadow: 0 0 0 1px var(--primary-accent);
+}
+
+.video-playlist-item:focus-visible {
+  outline: 3px solid var(--primary-accent);
+  outline-offset: 3px;
+}
+
+.video-playlist-thumbnail {
+  position: relative;
+  display: block;
+  flex: 0 0 38%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-dark);
+}
+
+.video-playlist-thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-playlist-item:hover .video-playlist-thumbnail img {
+  transform: scale(1.05);
+}
+
+.video-playlist-thumbnail i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #FFF;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.video-playlist-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.video-playlist-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.video-playlist-subtitle {
+  color: #647789;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .video-playlist-heading {
+    margin-top: 1.3rem;
+  }
+
+  .video-playlist-item {
+    flex-basis: min(86%, 350px);
+  }
 }

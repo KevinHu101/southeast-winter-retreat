@@ -42,7 +42,7 @@
       <li>
         <a href="#video" class="side-link" data-section="video">
           <span class="dot"></span>
-          <span class="label">Promo Video</span>
+          <span class="label">Sneak Peek</span>
         </a>
       </li>
       <li>
@@ -128,13 +128,51 @@
       <div class="section-header">
         <h2>Retreat Sneak Peek 🎥</h2>
       </div>
-      <div class="video-container">
-        <iframe
-          src="https://www.youtube.com/embed/-gci-O0eohY?autoplay=0&amp;loop=1&amp;playlist=-gci-O0eohY&amp;playsinline=1"
-          title="Retreat Promo Video"
-          allow="encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+      <div class="video-showcase">
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/-gci-O0eohY?autoplay=0&amp;playsinline=1"
+            title="Promo"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-playlist-heading">
+          <h3>Watch the trailers</h3>
+          <span>Choose a video</span>
+        </div>
+        <div class="video-playlist" role="group" aria-label="Retreat promo videos">
+          <button
+            class="video-playlist-item is-active"
+            type="button"
+            data-video-id="-gci-O0eohY"
+            data-video-title="Promo"
+            aria-pressed="true">
+            <span class="video-playlist-thumbnail">
+              <img src="https://img.youtube.com/vi/-gci-O0eohY/hqdefault.jpg" alt="" loading="lazy">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+            </span>
+            <span class="video-playlist-copy">
+              <span class="video-playlist-title">Promo</span>
+              <span class="video-playlist-subtitle">A Weekend at Winter Retreat</span>
+            </span>
+          </button>
+          <button
+            class="video-playlist-item"
+            type="button"
+            data-video-id="nUt8QSTz42o"
+            data-video-title="Stories"
+            aria-pressed="false">
+            <span class="video-playlist-thumbnail">
+              <img src="https://img.youtube.com/vi/nUt8QSTz42o/hqdefault.jpg" alt="" loading="lazy">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+            </span>
+            <span class="video-playlist-copy">
+              <span class="video-playlist-title">Stories</span>
+              <span class="video-playlist-subtitle">What’s Winter Retreat Really Like?</span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
