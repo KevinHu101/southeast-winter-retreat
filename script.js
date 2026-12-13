@@ -1,31 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const retreatTrailer = document.querySelector(".video-container iframe");
-  const soundButton = document.querySelector(".video-sound-button");
-  if (retreatTrailer && soundButton) {
-    soundButton.addEventListener("click", () => {
-      const isMuted = soundButton.getAttribute("aria-pressed") !== "true";
-      retreatTrailer.contentWindow.postMessage(
-        JSON.stringify({
-          event: "command",
-          func: isMuted ? "unMute" : "mute",
-          args: [],
-        }),
-        "https://www.youtube.com"
-      );
-      const icon = soundButton.querySelector("i");
-
-      if (isMuted) {
-        soundButton.setAttribute("aria-label", "Mute video");
-        soundButton.setAttribute("aria-pressed", "true");
-        icon.className = "fa-solid fa-volume-high";
-      } else {
-        soundButton.setAttribute("aria-label", "Unmute video");
-        soundButton.setAttribute("aria-pressed", "false");
-        icon.className = "fa-solid fa-volume-xmark";
-      }
-    });
-  }
-
   // 1. Staggered Snowflake Generator
   const snowContainer = document.getElementById("snow-container");
   if (snowContainer) {
