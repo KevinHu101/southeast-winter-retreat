@@ -1,31 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const retreatTrailer = document.querySelector(".video-container video");
+  const retreatTrailer = document.querySelector(".video-container iframe");
   const soundButton = document.querySelector(".video-sound-button");
-  if (retreatTrailer) {
-    retreatTrailer.addEventListener("contextmenu", (event) => event.preventDefault());
-    retreatTrailer.addEventListener("dragstart", (event) => event.preventDefault());
-
-    retreatTrailer.play().catch(() => {
-      // Browsers can block playback until a user interacts with the page.
-    });
-  }
-
   if (retreatTrailer && soundButton) {
     soundButton.addEventListener("click", () => {
-      retreatTrailer.muted = !retreatTrailer.muted;
+      const isMuted = soundButton.getAttribute("aria-pressed") !== "true";
+      retreatTrailer.contentWindow.postMessage(
+        JSON.stringify({
+          event: "command",
+          func: isMuted ? "unMute" : "mute",
+          args: [],
+        }),
+        "https://www.youtube.com"
+      );
       const icon = soundButton.querySelector("i");
 
-      if (retreatTrailer.muted) {
-        soundButton.setAttribute("aria-label", "Unmute video");
-        soundButton.setAttribute("aria-pressed", "true");
-        icon.className = "fa-solid fa-volume-xmark";
-      } else {
+      if (isMuted) {
         soundButton.setAttribute("aria-label", "Mute video");
-        soundButton.setAttribute("aria-pressed", "false");
+        soundButton.setAttribute("aria-pressed", "true");
         icon.className = "fa-solid fa-volume-high";
+      } else {
+        soundButton.setAttribute("aria-label", "Unmute video");
+        soundButton.setAttribute("aria-pressed", "false");
+        icon.className = "fa-solid fa-volume-xmark";
       }
-
-      retreatTrailer.play().catch(() => {});
     });
   }
 
