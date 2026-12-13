@@ -1,11 +1,31 @@
 document.addEventListener("DOMContentLoaded", () => {
   const retreatTrailer = document.querySelector(".video-container video");
+  const soundButton = document.querySelector(".video-sound-button");
   if (retreatTrailer) {
     retreatTrailer.addEventListener("contextmenu", (event) => event.preventDefault());
     retreatTrailer.addEventListener("dragstart", (event) => event.preventDefault());
 
     retreatTrailer.play().catch(() => {
       // Browsers can block playback until a user interacts with the page.
+    });
+  }
+
+  if (retreatTrailer && soundButton) {
+    soundButton.addEventListener("click", () => {
+      retreatTrailer.muted = !retreatTrailer.muted;
+      const icon = soundButton.querySelector("i");
+
+      if (retreatTrailer.muted) {
+        soundButton.setAttribute("aria-label", "Unmute video");
+        soundButton.setAttribute("aria-pressed", "true");
+        icon.className = "fa-solid fa-volume-xmark";
+      } else {
+        soundButton.setAttribute("aria-label", "Mute video");
+        soundButton.setAttribute("aria-pressed", "false");
+        icon.className = "fa-solid fa-volume-high";
+      }
+
+      retreatTrailer.play().catch(() => {});
     });
   }
 
