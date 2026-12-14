@@ -925,3 +925,62 @@ body {
     flex-basis: min(86%, 350px);
   }
 }
+
+/* --- Payment Handles inside Pricing Card --- */
+.payment-methods {
+  margin: 1rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #F4F8FA;
+  border: 1px solid #DCE7EF;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+}
+
+.payment-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.payment-handle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.payment-handle {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  background: #FFF;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #E2E8F0;
+}
+
+.copy-btn {
+  background: #FFF;
+  border: 1px solid #CBD5E1;
+  color: var(--primary-dark);
+  border-radius: 6px;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-btn:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+}
