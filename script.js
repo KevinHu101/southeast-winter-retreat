@@ -77,6 +77,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // 4. Copy Payment Handles
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy");
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        const icon = btn.querySelector("i");
+        if (icon) {
+          icon.className = "fa-solid fa-check";
+          setTimeout(() => {
+            icon.className = "fa-regular fa-copy";
+          }, 1500);
+        }
+      } catch {
+        // Fallback if clipboard API is unavailable
+      }
+    });
+  });
+
   // 3. Dynamic Scroll-Spy to update Side Navigation Active State
   const sections = document.querySelectorAll("section[id]");
   const sideLinks = document.querySelectorAll(".side-link");
